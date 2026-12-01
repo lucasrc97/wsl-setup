@@ -1,0 +1,17 @@
+# Personal configuration (git name/email, etc.)
+config.local.env
+.env
+
+# Keys and secrets, just in case
+*.pem
+*.key
+id_*
+
+# Generated backups and editor/OS clutter
+*.bak
+*.swp
+*~
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

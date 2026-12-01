@@ -1,0 +1,78 @@
+"$schema" = 'https://starship.rs/config-schema.json'
+
+format = """
+$username\
+$directory\
+$git_branch\
+$git_status\
+$nodejs\
+$python\
+$rust\
+[\uE0B0](fg:azul)\
+$fill\
+$cmd_duration\
+$time\
+$line_break\
+$character"""
+
+add_newline = true
+palette = "clean"
+
+[palettes.clean]
+azul  = "#2f6fd6"
+texto = "#ffffff"
+sep   = "#9dbdf2"
+
+[username]
+show_always = true
+style_user = "bg:azul fg:texto bold"
+style_root = "bg:azul fg:red bold"
+format = "[ $user ]($style)"
+
+[directory]
+style = "bg:azul fg:texto"
+read_only = " \uF023"
+read_only_style = "bg:azul fg:texto"
+truncation_length = 3
+truncation_symbol = "…/"
+format = "[\uE0B1](bg:azul fg:sep)[ $path]($style)[$read_only]($read_only_style)[ ](bg:azul)"
+
+[git_branch]
+symbol = "\uE0A0"
+style = "bg:azul fg:texto"
+format = "[\uE0B1](bg:azul fg:sep)[ $symbol $branch ]($style)"
+
+[git_status]
+style = "bg:azul fg:texto"
+format = "[($all_status$ahead_behind )]($style)"
+
+[nodejs]
+symbol = "\uE718"
+style = "bg:azul fg:texto"
+format = "[\uE0B1](bg:azul fg:sep)[ $symbol $version ]($style)"
+
+[python]
+symbol = "\uE73C"
+style = "bg:azul fg:texto"
+format = "[\uE0B1](bg:azul fg:sep)[ $symbol $version ]($style)"
+
+[rust]
+symbol = "\uE7A8"
+style = "bg:azul fg:texto"
+format = "[\uE0B1](bg:azul fg:sep)[ $symbol $version ]($style)"
+
+[fill]
+symbol = " "
+
+[cmd_duration]
+min_time = 2000
+format = "[ $duration ](fg:yellow)"
+
+[time]
+disabled = false
+time_format = "%H:%M"
+format = "[\uF017 $time](fg:azul)"
+
+[character]
+success_symbol = "[❯](bold fg:azul)"
+error_symbol = "[❯](bold fg:red)"
